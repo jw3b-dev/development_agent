@@ -1,0 +1,61 @@
+{
+    "mcpServers": {
+        "foundry-master": {
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "-v",
+                "${PROJECT_ROOT}/development_agent:/app",
+                "foundry-mcp-server:latest"
+            ],
+            "env": {
+                "ANVIL_RPC_URL": "http://localhost:8545",
+                "TEST_PRIVATE_KEY": "${ANVIL_KEY_0}",
+                "FOUNDRY_PROFILE": "optimized"
+            }
+        },
+        "web3-security-suite": {
+            "command": "npx",
+            "args": [
+                "@cyfrin/aderyn-mcp",
+                "--mode=realtime"
+            ],
+            "disabled": false,
+            "env": {
+                "SECURITY_LEVEL": "paranoid",
+                "AUTO_FIX": "suggest"
+            }
+        },
+        "blockchain-oracle": {
+            "command": "node",
+            "args": [
+                "./development_agent/mcp-servers/evm-oracle/index.js"
+            ],
+            "env": {
+                "QUICKNODE_API_KEY": "${QN_API_KEY}",
+                "ETHERSCAN_API_KEY": "${ETHERSCAN_KEY}",
+                "COVALENT_API_KEY": "${COVALENT_KEY}"
+            }
+        },
+        "cloudflare-controller": {
+            "command": "npx",
+            "args": [
+                "@cloudflare/mcp-server-cloudflare"
+            ],
+            "env": {
+                "CLOUDFLARE_API_TOKEN": "${CF_API_TOKEN}",
+                "CLOUDFLARE_ACCOUNT_ID": "${CF_ACCOUNT_ID}",
+                "DEFAULT_MODEL": "@cf/meta/llama-3.1-8b-instruct"
+            }
+        },
+        "project-analyzer": {
+            "command": "python3",
+            "args": [
+                "./development_agent/mcp-servers/project-scanner/main.py"
+            ],
+            "cwd": "${PROJECT_ROOT}"
+        }
+    }
+}

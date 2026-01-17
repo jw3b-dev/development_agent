@@ -1,0 +1,42 @@
+{
+    "default_tech_stack": {
+        "blockchain": [
+            "ethereum",
+            "base",
+            "optimism",
+            "arbitrum"
+        ],
+        "frontend": [
+            "nextjs",
+            "react",
+            "wagmi-v2",
+            "viem"
+        ],
+        "backend": [
+            "cloudflare-workers",
+            "serverless"
+        ],
+        "security": [
+            "aderyn",
+            "slither",
+            "mythril"
+        ],
+        "testing": [
+            "forge",
+            "chisel",
+            "anvil"
+        ]
+    },
+    "preferred_patterns": {
+        "transaction_flow": "simulate-write-wait",
+        "import_strategy": "tree-shaken",
+        "security_level": "pessimistic",
+        "ui_pattern": "optimistic-updates"
+    },
+    "forbidden_patterns": [
+        "ethers-v5-imports",
+        "unprotected-transactions",
+        "hardcoded-secrets",
+        "unpatched-nextjs"
+    ]
+}

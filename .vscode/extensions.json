@@ -1,0 +1,28 @@
+{
+    "recommendations": [
+        "NomicFoundation.hardhat-solidity",
+        "tintinweb.solidity-visual-auditor",
+        "Cyfrin.aderyn",
+        "yoavbls.pretty-ts-errors",
+        "bradlc.vscode-tailwindcss",
+        "ms-playwright.playwright",
+        "WallabyJs.console-ninja",
+        "github.copilot",
+        "github.copilot-chat"
+    ],
+    "unwantedRecommendations": [
+        "JuanBlanco.solidity",
+        "ethereum-solidity-extensions.etherscan"
+    ],
+    "settings": {
+        "solidity.enabledAsYouTypeCompilationErrorCheck": true,
+        "solidity.remappings": [
+            "@openzeppelin/=lib/openzeppelin-contracts/",
+            "@chainlink/=lib/chainlink/"
+        ],
+        "[solidity]": {
+            "editor.formatOnSave": true,
+            "editor.defaultFormatter": "NomicFoundation.hardhat-solidity"
+        }
+    }
+}
